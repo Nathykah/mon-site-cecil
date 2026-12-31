@@ -1,5 +1,5 @@
 # Cecil
 _site/
 .cache/
-.cache-site/
+.cache-build/
 .cecil/

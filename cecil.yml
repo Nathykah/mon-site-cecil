@@ -1,12 +1,12 @@
 # Site configuration: https://cecil.app/documentation/configuration/
 title: 'Mon Blog Personnel'
 baseline: 'Création web, projets pratiques et veille technologique'
-baseurl: /mon-blog-cecil/
+baseurl: /mon-site-cecil/
 description: 'Un carnet en français consacré à la création de sites web, aux projets pratiques et à la veille technologique.'
 language: fr
 cache:
-  enabled: false
-  dir: .cache-site
+  enabled: true
+  dir: .cache-build
 languages:
   - code: fr
     name: Français
