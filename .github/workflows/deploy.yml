@@ -29,6 +29,8 @@ jobs:
 
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Générer le site
         run: php cecil.phar build --baseurl "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
