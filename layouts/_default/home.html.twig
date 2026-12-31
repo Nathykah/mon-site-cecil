@@ -1,44 +1,127 @@
 {% extends ['page.html.twig', '_default/page.html.twig'] %}
 
 {% block content %}
-  <section class="hero">
-    <p class="eyebrow">Carnet numérique · Web &amp; idées</p>
-    <h1>Créer, apprendre, partager.</h1>
-    <p>Je conçois des sites web, réalise des projets pratiques et garde une trace de ma veille technologique. Ce blog rassemble mes expériences et les idées que je souhaite mettre en pratique.</p>
-    <p><a class="contrast" href="{{ url('projets') }}" role="button">Découvrir les projets</a></p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-label"><span aria-hidden="true"></span> Carnet de création numérique</p>
+      <h1 id="hero-title">Je façonne <span>le web,</span> un projet à la fois.</h1>
+      <p class="hero-intro">Des idées qui deviennent des sites, des projets qui font grandir. Ici, je partage mes créations web, mes découvertes et les coulisses de mon apprentissage.</p>
+      <div class="hero-actions">
+        <a class="hero-button" href="{{ url('projets') }}">Explorer mes projets <span aria-hidden="true">↗</span></a>
+        <a class="hero-secondary" href="{{ url('a-propos') }}">Mon parcours <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-note"><span aria-hidden="true">✳</span> Curiosité, pratique &amp; évolution continue</p>
+    </div>
+
+    <div class="hero-art">
+      <svg class="hero-illustration" viewBox="0 0 520 490" role="img" aria-labelledby="hero-art-title hero-art-description">
+        <title id="hero-art-title">Un carnet créatif dédié au web</title>
+        <desc id="hero-art-description">Illustration d’une fenêtre de navigateur avec des formes et des cartes de projets colorées.</desc>
+        <defs>
+          <linearGradient id="hero-backdrop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#294d42"/>
+            <stop offset="1" stop-color="#172e29"/>
+          </linearGradient>
+          <linearGradient id="hero-artwork" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e7a46d"/>
+            <stop offset="1" stop-color="#bd7254"/>
+          </linearGradient>
+          <filter id="hero-shadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#10231e" flood-opacity=".28"/>
+          </filter>
+        </defs>
+        <rect x="18" y="16" width="484" height="458" rx="38" fill="url(#hero-backdrop)"/>
+        <circle cx="414" cy="93" r="77" fill="#668778" opacity=".14"/>
+        <circle cx="84" cy="386" r="104" fill="#d9aa72" opacity=".11"/>
+        <path d="M56 324C116 279 150 359 221 321c56-30 96-3 116 34 29 53-37 96-110 76-61-17-111 24-164-3-41-21-46-74-7-104Z" fill="#d8ae79" opacity=".22"/>
+        <g filter="url(#hero-shadow)">
+          <rect x="75" y="65" width="370" height="325" rx="18" fill="#fbf8f1"/>
+          <path d="M93 65h334a18 18 0 0 1 18 18v32H75V83a18 18 0 0 1 18-18Z" fill="#f0ece3"/>
+          <circle cx="98" cy="90" r="5" fill="#de866b"/>
+          <circle cx="116" cy="90" r="5" fill="#e2bb70"/>
+          <circle cx="134" cy="90" r="5" fill="#8ca894"/>
+          <rect x="176" y="84" width="156" height="12" rx="6" fill="#e1ddd4"/>
+          <rect x="101" y="142" width="117" height="9" rx="4.5" fill="#537565" opacity=".7"/>
+          <rect x="101" y="165" width="191" height="24" rx="6" fill="#304e43"/>
+          <rect x="101" y="200" width="160" height="24" rx="6" fill="#304e43"/>
+          <rect x="101" y="240" width="139" height="8" rx="4" fill="#b9b6aa"/>
+          <rect x="101" y="256" width="165" height="8" rx="4" fill="#d4d0c6"/>
+          <rect x="101" y="282" width="96" height="29" rx="14.5" fill="#d8815f"/>
+          <path d="M346 153c22-19 52-14 68 10 16 24 11 55-12 68-22 13-59 8-69-17-10-25-10-43 13-61Z" fill="url(#hero-artwork)"/>
+          <circle cx="372" cy="180" r="18" fill="#f1c48b" opacity=".92"/>
+          <path d="M337 222c18-21 53-20 79-2v20h-92c2-7 6-13 13-18Z" fill="#eacb9d"/>
+          <rect x="100" y="333" width="88" height="38" rx="9" fill="#e6eee6"/>
+          <rect x="197" y="333" width="88" height="38" rx="9" fill="#f4e3d8"/>
+          <rect x="294" y="333" width="88" height="38" rx="9" fill="#e6e5f0"/>
+          <circle cx="119" cy="352" r="7" fill="#789681"/>
+          <path d="m216 356 8-10 8 10 7-7 10 12h-33Z" fill="#d48262"/>
+          <path d="M315 352h16m-8-8v16" stroke="#847eaa" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(350 378)">
+          <rect width="124" height="52" rx="16" fill="#f8f5ed"/>
+          <circle cx="25" cy="26" r="12" fill="#e3aa70"/>
+          <path d="m21 26 3 3 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="46" y="19" width="59" height="6" rx="3" fill="#456256"/>
+          <rect x="46" y="29" width="43" height="5" rx="2.5" fill="#b6b9aa"/>
+        </g>
+        <path d="m75 414 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2 6-13Z" fill="#e8bd80"/>
+        <circle cx="447" cy="146" r="6" fill="#e8bd80"/>
+      </svg>
+      <div class="art-caption"><span class="art-caption-dot"></span> Idées en mouvement <span aria-hidden="true">✳</span></div>
+    </div>
   </section>
 
-  <section class="home-topics" aria-label="Thèmes du blog">
-    <article>
-      <h2>Création web</h2>
-      <p>Des interfaces claires, accessibles et pensées pour tous les écrans.</p>
+  <section class="home-topics" aria-labelledby="topics-title">
+    <div class="section-intro">
+      <p class="eyebrow">Mon univers</p>
+      <h2 id="topics-title">Apprendre en faisant.</h2>
+      <p>Trois fils conducteurs pour transformer la curiosité en expériences concrètes.</p>
+    </div>
+    <article class="topic-card">
+      <span class="topic-index">01 / CRÉER</span>
+      <span class="topic-symbol" aria-hidden="true">&lt;/&gt;</span>
+      <h3>Création web</h3>
+      <p>Des interfaces soignées, accessibles et agréables sur tous les écrans.</p>
+      <a href="{{ url('blog') }}" aria-label="Lire les articles de création web">Voir les articles <span aria-hidden="true">↗</span></a>
     </article>
-    <article>
-      <h2>Projets pratiques</h2>
-      <p>Des réalisations concrètes pour apprendre en construisant.</p>
+    <article class="topic-card">
+      <span class="topic-index">02 / CONSTRUIRE</span>
+      <span class="topic-symbol topic-symbol-project" aria-hidden="true">✳</span>
+      <h3>Projets pratiques</h3>
+      <p>Des idées qui prennent forme, du premier croquis à la mise en ligne.</p>
+      <a href="{{ url('projets') }}">Découvrir les projets <span aria-hidden="true">↗</span></a>
     </article>
-    <article>
-      <h2>Veille technique</h2>
-      <p>Des notes et découvertes pour suivre l’évolution du web.</p>
+    <article class="topic-card">
+      <span class="topic-index">03 / EXPLORER</span>
+      <span class="topic-symbol topic-symbol-notes" aria-hidden="true">✎</span>
+      <h3>Veille technique</h3>
+      <p>Des découvertes et des notes pour suivre un web qui ne cesse d’évoluer.</p>
+      <a href="{{ url('blog') }}">Parcourir le carnet <span aria-hidden="true">↗</span></a>
     </article>
   </section>
 
-  <section class="recent-posts">
-    <header class="section-heading">
-      <p class="eyebrow">À lire</p>
-      <h2>Articles récents</h2>
-    </header>
-    {% for p in site.pages.showable %}
-      {% if p.type|default('') == 'article' %}
-      <article class="post-card">
-        <div>
-          <p class="eyebrow">{{ p.date|date('d/m/Y') }}</p>
-          <h3><a href="{{ url(p) }}">{{ p.title|e }}</a></h3>
-          <p>{{ p.description|e }}</p>
-        </div>
-        <a class="read-more" href="{{ url(p) }}" aria-label="Lire : {{ p.title|e }}">Lire l’article <span aria-hidden="true">→</span></a>
-      </article>
-      {% endif %}
-    {% endfor %}
+  <section class="recent-posts" aria-labelledby="recent-title">
+    <div class="recent-heading">
+      <div>
+        <p class="eyebrow">Fraîchement publié</p>
+        <h2 id="recent-title">Du nouveau dans le carnet.</h2>
+      </div>
+      <a class="all-posts-link" href="{{ url('blog') }}">Tous les articles <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="post-list">
+      {% for p in site.pages.showable %}
+        {% if p.type|default('') == 'article' %}
+        <article class="post-card">
+          <span class="post-marker" aria-hidden="true">✳</span>
+          <div class="post-copy">
+            <p class="post-date">{{ p.date|date('d/m/Y') }} <span aria-hidden="true">·</span> Lecture &amp; création</p>
+            <h3><a href="{{ url(p) }}">{{ p.title|e }}</a></h3>
+            <p>{{ p.description|e }}</p>
+          </div>
+          <a class="post-arrow" href="{{ url(p) }}" aria-label="Lire : {{ p.title|e }}"><span aria-hidden="true">↗</span></a>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
   </section>
 {% endblock content %}
