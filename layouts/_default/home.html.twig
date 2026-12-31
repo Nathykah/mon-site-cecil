@@ -1,0 +1,44 @@
+{% extends ['page.html.twig', '_default/page.html.twig'] %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">Carnet numérique · Web &amp; idées</p>
+    <h1>Créer, apprendre, partager.</h1>
+    <p>Je conçois des sites web, réalise des projets pratiques et garde une trace de ma veille technologique. Ce blog rassemble mes expériences et les idées que je souhaite mettre en pratique.</p>
+    <p><a class="contrast" href="{{ url('projets') }}" role="button">Découvrir les projets</a></p>
+  </section>
+
+  <section class="home-topics" aria-label="Thèmes du blog">
+    <article>
+      <h2>Création web</h2>
+      <p>Des interfaces claires, accessibles et pensées pour tous les écrans.</p>
+    </article>
+    <article>
+      <h2>Projets pratiques</h2>
+      <p>Des réalisations concrètes pour apprendre en construisant.</p>
+    </article>
+    <article>
+      <h2>Veille technique</h2>
+      <p>Des notes et découvertes pour suivre l’évolution du web.</p>
+    </article>
+  </section>
+
+  <section class="recent-posts">
+    <header class="section-heading">
+      <p class="eyebrow">À lire</p>
+      <h2>Articles récents</h2>
+    </header>
+    {% for p in site.pages.showable %}
+      {% if p.type|default('') == 'article' %}
+      <article class="post-card">
+        <div>
+          <p class="eyebrow">{{ p.date|date('d/m/Y') }}</p>
+          <h3><a href="{{ url(p) }}">{{ p.title|e }}</a></h3>
+          <p>{{ p.description|e }}</p>
+        </div>
+        <a class="read-more" href="{{ url(p) }}" aria-label="Lire : {{ p.title|e }}">Lire l’article <span aria-hidden="true">→</span></a>
+      </article>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endblock content %}

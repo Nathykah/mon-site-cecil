@@ -1,0 +1,29 @@
+# Site configuration: https://cecil.app/documentation/configuration/
+title: 'Mon Blog Personnel'
+baseline: 'Création web, projets pratiques et veille technologique'
+baseurl: /mon-blog-cecil/
+description: 'Un carnet en français consacré à la création de sites web, aux projets pratiques et à la veille technologique.'
+language: fr
+cache:
+  enabled: false
+  dir: .cache-site
+languages:
+  - code: fr
+    name: Français
+    locale: fr_FR
+#author:
+#  name: Your name
+#  url: https://example.com/
+image: icon.png # default image of social networks cards, stored in `assets/`
+taxonomies:
+  tags: tag
+## Number of pages per page of a paginated list
+#pages:
+#  pagination:
+#    max: 5
+## Dates format
+#date:
+#  format: 'F j, Y'
+## Default robots directive
+#metatags:
+#  robots: index,follow

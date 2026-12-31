@@ -1,0 +1,5 @@
+# Cecil
+_site/
+.cache/
+.cache-site/
+.cecil/
